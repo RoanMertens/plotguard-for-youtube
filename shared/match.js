@@ -69,7 +69,7 @@ function importKeywords(existing, text) {
     backup = JSON.parse(text);
   } catch {}
   if (backup?.app !== BACKUP_APP || !Array.isArray(backup.keywords)) {
-    throw new Error('This file is not a Spoiler Shield keyword backup');
+    throw new Error('This file is not a PlotGuard keyword backup');
   }
   const keywords = [...existing];
   const known = new Set(existing.map((keyword) => keyword.term.toLowerCase()));

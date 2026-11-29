@@ -19,7 +19,7 @@ questions get rewritten into the handover or README. Don't add per-PR status lin
 
 ## Project Overview
 
-Spoiler Shield for YouTube: a Manifest V3 browser extension for Chrome and Firefox. It skips
+PlotGuard for YouTube: a Manifest V3 browser extension for Chrome and Firefox. It skips
 keyword-matched Shorts and blurs keyword-matched long videos, with an optional bring-your-own-key
 LLM check. Plain JavaScript, no build step, no npm dependencies.
 

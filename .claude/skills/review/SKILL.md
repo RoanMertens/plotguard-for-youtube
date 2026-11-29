@@ -3,7 +3,7 @@ name: review
 description: Review a pull request or working diff against this project's standards (the handover's rules, privacy, ad safety, fail-safe LLM handling, selectors in one file, performance, lean tests). Use for "review this PR", "review my diff", or /review.
 ---
 
-# Code review (Spoiler Shield)
+# Code review (PlotGuard)
 
 Review the current diff (or the PR given as an argument, via `gh pr diff <n>` /
 `gh pr view <n>`) against CLAUDE.md, docs/handover.md, and the criteria below. Apply all of

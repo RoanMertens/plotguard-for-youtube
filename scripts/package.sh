@@ -5,7 +5,7 @@ set -euo pipefail
 repo=$(cd "$(dirname "$0")/.." && pwd)
 cd "$repo"
 version=$(python3 -I -c 'import json; print(json.load(open("manifest.json"))["version"])')
-out="$repo/dist/spoiler-shield-$version.zip"
+out="$repo/dist/plotguard-$version.zip"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 git ls-files | grep -vE '^(\.|docs/|test/|scripts/|README|CLAUDE|AGENTS)|\.svg$' | while read -r f; do

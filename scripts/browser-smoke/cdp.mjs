@@ -59,7 +59,7 @@ export async function launch(extensionDir, port = 9333) {
       for (const worker of targetInfos.filter((t) => t.type === 'service_worker' && t.url.startsWith('chrome-extension://'))) {
         const session = await attach(worker.targetId);
         const name = await Promise.race([session.evaluate('return chrome.runtime?.getManifest?.().name;').catch(() => null), sleep(2000)]);
-        if (name === 'Spoiler Shield for YouTube') return { ...session, extensionId: new URL(worker.url).host };
+        if (name === 'PlotGuard for YouTube') return { ...session, extensionId: new URL(worker.url).host };
       }
       await sleep(200);
     }
