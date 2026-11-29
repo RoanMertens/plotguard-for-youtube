@@ -339,11 +339,10 @@ llmControls.provider.addEventListener('change', () => {
   saveLlm();
 });
 
-llmControls.enabled.addEventListener('change', () => {
-  if (llmControls.enabled.checked && llmControls.baseUrl.value.trim()) {
-    requestHost().then((granted) => {
-      if (!granted) llmControls.status.textContent = 'Without permission to reach the provider (and in Firefox, consent to send the matching videos to it), only keywords are used.';
-    });
+llmControls.enabled.addEventListener('change', async () => {
+  if (llmControls.enabled.checked && llmControls.baseUrl.value.trim() && !(await requestHost())) {
+    llmControls.enabled.checked = false;
+    llmControls.status.textContent = 'The LLM stays off: it needs permission to reach the provider (and in Firefox, consent to send the matching videos to it). Tick it again to be asked again.';
   }
   saveLlm();
 });

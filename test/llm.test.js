@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { modelsRequest, chatRequest, parseModelIds, chatText, hostPattern, llmFetch, useCall, timeoutFor, askModel, llmActive } = require('../shared/llm.js');
+const { modelsRequest, chatRequest, parseModelIds, chatText, hostPattern, llmFetch, useCall, timeoutFor, askModel, llmActive, websiteContentAllowed } = require('../shared/llm.js');
 
 const claude = { provider: 'anthropic', baseUrl: 'https://api.anthropic.com/v1/', apiKey: 'sk-test', model: 'claude-haiku-5-5' };
 const ollama = { provider: 'ollama', baseUrl: 'http://localhost:11434/v1', apiKey: '', model: 'llama3' };
@@ -186,4 +186,10 @@ test('fast checks ask local and custom servers to skip thinking, and nobody else
   assert.equal(body(ollama).reasoning_effort, undefined);
   assert.equal(body({ ...ollama, provider: 'openai', fast: true }).reasoning_effort, undefined);
   assert.equal(body({ ...claude, fast: true }).reasoning_effort, undefined);
+});
+
+test('website content may be sent unless the browser asks consent for it and it was not given', () => {
+  assert.equal(websiteContentAllowed({ origins: [], permissions: ['storage'] }), true);
+  assert.equal(websiteContentAllowed({ origins: [], permissions: [], data_collection: [] }), false);
+  assert.equal(websiteContentAllowed({ origins: [], permissions: [], data_collection: ['websiteContent'] }), true);
 });

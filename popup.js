@@ -24,6 +24,9 @@ chrome.storage.local.get(LLM_STATUS).then((llm) => {
   const keyMissing = providerById(llm.llmProvider).needsKey && !llm.llmHasKey;
   document.getElementById('llm-warning').hidden = !(llm.llmEnabled && keyMissing);
   document.getElementById('llm-limit').hidden = !llm.llmEnabled || useCall(llm.llmUsage, today(), llm.llmDailyLimit).allowed;
+  chrome.permissions.getAll().then((granted) => {
+    document.getElementById('llm-consent').hidden = !llm.llmEnabled || websiteContentAllowed(granted);
+  });
 });
 
 chrome.storage.onChanged.addListener((changes) => {
