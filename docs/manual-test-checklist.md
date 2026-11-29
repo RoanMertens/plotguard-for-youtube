@@ -48,6 +48,13 @@ cleared and story Shorts stayed blurred; one "Out Now" video was wrongly judged 
 `qwen3:8b` took 3–8 s per check on a GPU server. That server's Ollama refused extensions (403,
 no `OLLAMA_ORIGINS`), so it was reached through Open WebUI.
 
+## Checked by the owner
+
+- 2026-11-29, Firefox 160 (normal window, temporary add-on): the extension works; turning the LLM
+  on shows Firefox's combined prompt (provider host plus "web site content" data collection);
+  Deny unticks the LLM switch with a message; withdrawing the consent in about:addons shows the
+  popup's keywords-only line.
+
 ## Still for the owner
 
 - One real **Anthropic** verdict (the account needs credit) and one real **OpenRouter sign-in**.

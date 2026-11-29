@@ -1,13 +1,13 @@
 # Privacy policy: Spoiler Shield for YouTube
 
-Last updated: 2026-11-27. Draft, not yet published.
+Last updated: 2026-11-29.
 
 Spoiler Shield for YouTube has no server, no account, no analytics and no tracking. The developer
 never receives any data from the extension.
 
 ## What stays in your browser
 
-- Your keywords, aliases, progress notes, protection periods and settings, in the browser's
+- Your keywords, aliases, linked names, progress notes, protection periods and settings, in the browser's
   extension storage (`storage.local`). They're never synced to other devices.
 - Counters shown in the popup (videos skipped and blurred) and a daily count of LLM calls.
 - LLM verdicts, so the same video isn't sent twice: kept for 7 days (at most 2000), then deleted.
@@ -27,7 +27,11 @@ to that provider, and nowhere else:
 - For a video whose title, description, tags or channel match one of your keywords: the video's
   title, description (first 1500 characters), tags and channel name, plus the matched keyword, its
   aliases and its progress note. Videos that don't match a keyword are never sent.
-- When you add a keyword: the keyword itself, to suggest aliases.
+- When you add a keyword: the keyword itself, to suggest aliases and linked names.
+
+In Firefox this needs your consent, which Firefox asks for when you turn the LLM check on
+("website content"). Deny it and the LLM check stays off; withdraw it later in Firefox's add-ons
+manager and only keywords are used.
 
 What the provider does with that data is governed by its own privacy policy. With Chrome's
 on-device model or a local server, nothing leaves your computer.
@@ -46,6 +50,11 @@ the extension. The key itself stays valid at OpenRouter until you delete it ther
 - **Optional access to your LLM provider's address:** requested when you save LLM settings, so the
   extension can reach the server you entered.
 
+## Buy Me a Coffee
+
+The popup and settings page show a "Buy me a coffee" button. Its image ships with the extension, so
+nothing is loaded from Buy Me a Coffee until you click it, which opens their site in a new tab.
+
 ## Contact
 
-Questions: (owner to add a contact address before publishing).
+Questions: contact@rmertens.com. Source code: https://github.com/RoanMertens/spoiler_shield_for_youtube
