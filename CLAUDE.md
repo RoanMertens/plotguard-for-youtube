@@ -43,7 +43,7 @@ traps: reinstall wipes storage, same-URL navigation leaves dead scripts, hidden 
 Shorts). **Mute audio in every browser test**: the owner can't reach a headless browser to
 silence it.
 
-**Local checks stand in for CI** (GitHub Actions can't run on this repo: billing). Before a merge:
+**Run the local checks before pushing**; GitHub Actions runs the same on every pull request:
 
 ```bash
 node --test

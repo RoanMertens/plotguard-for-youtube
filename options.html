@@ -7,6 +7,7 @@
   <style>
     :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
     body { max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); font-size: 0.9rem; }
     form { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
     ul { padding: 0; list-style: none; }
     li { display: grid; gap: 0.25rem; padding: 0.75rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent); }
@@ -86,6 +87,9 @@
       <p id="llm-status" role="status"></p>
     </section>
   </main>
+  <footer>
+    <p>Spoiler Shield is free and open source. If it saved a show or game for you, you can <a href="https://buymeacoffee.com/roanmertenz" target="_blank" rel="noopener">buy me a coffee</a>.</p>
+  </footer>
   <script src="shared/settings.js"></script>
   <script src="shared/match.js"></script>
   <script src="shared/llm.js"></script>

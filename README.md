@@ -3,6 +3,9 @@
 A Chrome and Firefox extension that skips spoiler-y YouTube Shorts and blurs spoiler-y videos in
 your feeds, based on keywords you enter. An LLM check is optional, using your own API key.
 
+Free and open source (MIT). If it saved a show or game for you, you can
+[buy me a coffee](https://buymeacoffee.com/roanmertenz).
+
 ## Privacy
 
 **Your data stays yours.** There's no backend, no account, no analytics and no tracking. With
