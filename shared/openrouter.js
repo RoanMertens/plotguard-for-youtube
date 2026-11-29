@@ -20,7 +20,7 @@ function openRouterAuthUrl(callbackUrl, challenge, state) {
     code_challenge: challenge,
     code_challenge_method: 'S256',
     state,
-    key_label: 'Spoiler Shield for YouTube',
+    key_label: 'PlotGuard for YouTube',
   });
   return url.href;
 }

@@ -1,4 +1,4 @@
-# Handover: Spoiler Shield for YouTube (browser extension)
+# Handover: PlotGuard for YouTube (browser extension)
 
 This is the spec for a Chrome (Manifest V3) extension that should also work in Firefox. It skips spoiler-y YouTube Shorts and blurs spoiler-y long videos, based on keywords the user enters. An LLM check is optional, using the user's own API key.
 

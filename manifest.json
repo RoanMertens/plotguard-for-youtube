@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Spoiler Shield for YouTube",
+  "name": "PlotGuard for YouTube",
   "version": "1.0.0",
   "description": "Skips spoiler Shorts and blurs spoiler videos on YouTube by your keywords, with an optional LLM check.",
-  "homepage_url": "https://github.com/RoanMertens/spoiler_shield_for_youtube",
+  "homepage_url": "https://github.com/RoanMertens/plotguard-for-youtube",
   "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
   "permissions": ["storage", "identity"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],
@@ -26,7 +26,7 @@
     }
   ],
   "action": {
-    "default_title": "Spoiler Shield",
+    "default_title": "PlotGuard",
     "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png" },
     "default_popup": "popup.html"
   },

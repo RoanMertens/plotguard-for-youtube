@@ -5,14 +5,14 @@ says so. Keep these true to the code: when a feature changes, change the text he
 
 ## Name and summary
 
-- **Name:** Spoiler Shield for YouTube
+- **Name:** PlotGuard for YouTube ("Spoiler Shield for YouTube" was taken on Firefox Add-ons by
+  another developer; renamed 2026-11-29)
 - **Summary** (Chrome ≤ 132 characters, also the manifest description):
   Skips spoiler Shorts and blurs spoiler videos on YouTube by your keywords, with an optional LLM check.
 
 ## Description
 
-Watching a show or playing a game and don't want it spoiled? Add it as a keyword, and Spoiler
-Shield keeps it out of your YouTube:
+Watching a show or playing a game and don't want it spoiled? Add it as a keyword, and PlotGuard keeps it out of your YouTube:
 
 - **Shorts:** matching Shorts are skipped before they play, in the direction you're scrolling.
   After five in a row it stops and lets you scroll on, so a topic-heavy feed doesn't flicker.
@@ -30,16 +30,21 @@ Shield keeps it out of your YouTube:
 - **Ads are never touched.**
 
 **Optional LLM check.** Keywords alone hide everything that matches. Set a keyword to "Only
-spoilers" and an LLM tells trailers, memes and gameplay tips apart from real spoilers. Bring your
-own key for Anthropic, OpenAI, Google Gemini, Mistral, Groq, xAI or OpenRouter (or sign in with
-OpenRouter), use your own Ollama or OpenAI-compatible server, or Chrome's on-device AI where
-available. Matching videos stay hidden until the LLM answers, so it's slower than keywords alone.
+spoilers" and an AI model tells trailers, memes and gameplay tips apart from real spoilers. Use
+your own API key with a hosted AI provider, a model running on your own computer or server, or
+Chrome's built-in on-device AI where available. Matching videos stay hidden until the model
+answers, so it's slower than keywords alone.
 
 **Private by design.** No server, no account, no analytics. With the LLM off, nothing leaves your
 browser. With it on, only videos that already match a keyword are sent, and only to the provider
 you chose.
 
-**Free and open source** (MIT): https://github.com/RoanMertens/spoiler_shield_for_youtube
+**Free and open source** (MIT): https://github.com/RoanMertens/plotguard-for-youtube
+
+## Store text rules
+
+Don't list AI providers or other brand names in store text: the Chrome Web Store rejected the first
+submission (2026-11-29) for that as "keyword spam".
 
 ## Category, tags
 
@@ -81,7 +86,7 @@ and Firefox for Android gets m.youtube.com (and needs 142 for the consent).
 
 ## Package
 
-`scripts/package.sh` builds `dist/spoiler-shield-<version>.zip`: the same file for both stores,
+`scripts/package.sh` builds `dist/plotguard-<version>.zip`: the same file for both stores,
 with only what the extension loads. `npx web-ext lint` on it (2026-11-29): no errors, two expected
 warnings (Firefox ignores `service_worker`; the consent key needs Firefox for Android 142).
 
@@ -100,6 +105,6 @@ Taken on live YouTube in Chrome for Testing; they show YouTube's page and third-
 ## Before submitting (owner)
 
 - Chrome Web Store developer account (one-time fee) and an addons.mozilla.org account.
-- Privacy policy URL: https://github.com/RoanMertens/spoiler_shield_for_youtube/blob/main/docs/store/privacy-policy.md
-- Homepage / support URL: https://github.com/RoanMertens/spoiler_shield_for_youtube
-- Upload `dist/spoiler-shield-1.0.0.zip` (build it with `scripts/package.sh`).
+- Privacy policy URL: https://github.com/RoanMertens/plotguard-for-youtube/blob/main/docs/store/privacy-policy.md
+- Homepage / support URL: https://github.com/RoanMertens/plotguard-for-youtube
+- Upload `dist/plotguard-1.0.0.zip` (build it with `scripts/package.sh`).

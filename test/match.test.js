@@ -103,7 +103,7 @@ test('an imported keyword keeps only well-formed fields', () => {
 });
 
 test('a file that is not a keyword backup is refused', () => {
-  assert.throws(() => importKeywords([], 'not json'), /not a Spoiler Shield keyword backup/);
-  assert.throws(() => importKeywords([], JSON.stringify({ keywords: 'severance' })), /not a Spoiler Shield keyword backup/);
-  assert.throws(() => importKeywords([], JSON.stringify([{ term: 'dune' }])), /not a Spoiler Shield keyword backup/);
+  assert.throws(() => importKeywords([], 'not json'), /not a PlotGuard keyword backup/);
+  assert.throws(() => importKeywords([], JSON.stringify({ keywords: 'severance' })), /not a PlotGuard keyword backup/);
+  assert.throws(() => importKeywords([], JSON.stringify([{ term: 'dune' }])), /not a PlotGuard keyword backup/);
 });

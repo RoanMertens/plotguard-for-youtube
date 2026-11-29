@@ -192,7 +192,7 @@ form.addEventListener('submit', async (event) => {
 document.getElementById('export-keywords').addEventListener('click', async () => {
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob([backupText(await loadKeywords())], { type: 'application/json' }));
-  link.download = `spoiler-shield-keywords-${new Date().toLocaleDateString('en-CA')}.json`;
+  link.download = `plotguard-keywords-${new Date().toLocaleDateString('en-CA')}.json`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 });

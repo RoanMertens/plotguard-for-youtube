@@ -1,4 +1,4 @@
-# Spoiler Shield for YouTube
+# PlotGuard for YouTube
 
 A Chrome and Firefox extension that skips spoiler-y YouTube Shorts and blurs spoiler-y videos in
 your feeds, based on keywords you enter. An LLM check is optional, using your own API key.

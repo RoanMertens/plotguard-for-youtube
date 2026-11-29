@@ -1,8 +1,8 @@
-# Privacy policy: Spoiler Shield for YouTube
+# Privacy policy: PlotGuard for YouTube
 
 Last updated: 2026-11-29.
 
-Spoiler Shield for YouTube has no server, no account, no analytics and no tracking. The developer
+PlotGuard for YouTube has no server, no account, no analytics and no tracking. The developer
 never receives any data from the extension.
 
 ## What stays in your browser
@@ -20,8 +20,8 @@ requests to YouTube of its own.
 
 ## What's sent, only if you turn on the LLM check
 
-You choose the provider (for example Anthropic, OpenAI, OpenRouter, a self-hosted server, Ollama on
-your own computer, or Chrome's on-device model) and supply your own key. The extension then sends
+You choose the provider (a hosted AI service, a self-hosted server, a model on your own computer,
+or Chrome's on-device model) and supply your own key. The extension then sends
 to that provider, and nowhere else:
 
 - For a video whose title, description, tags or channel match one of your keywords: the video's
@@ -47,8 +47,8 @@ the extension. The key itself stays valid at OpenRouter until you delete it ther
 - **Storage:** keeps your settings and the verdict cache in your browser.
 - **Access to youtube.com:** to skip, blur and hide matching videos there.
 - **Identity:** only for the OpenRouter sign-in window.
-- **Optional access to your LLM provider's address:** requested when you save LLM settings, so the
-  extension can reach the server you entered.
+- **Optional access to your LLM provider's address:** requested when you turn the LLM check on, so
+  the extension can reach the server you entered.
 
 ## Buy Me a Coffee
 
@@ -57,4 +57,4 @@ nothing is loaded from Buy Me a Coffee until you click it, which opens their sit
 
 ## Contact
 
-Questions: contact@rmertens.com. Source code: https://github.com/RoanMertens/spoiler_shield_for_youtube
+Questions: contact@rmertens.com. Source code: https://github.com/RoanMertens/plotguard-for-youtube
