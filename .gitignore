@@ -8,3 +8,6 @@ last_request.json
 request_count.txt
 verdict.json
 scripts/browser-smoke/.*
+
+# Store packages from scripts/package.sh
+dist/
