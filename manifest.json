@@ -3,6 +3,7 @@
   "name": "Spoiler Shield for YouTube",
   "version": "0.1.0",
   "description": "Skips spoiler Shorts and blurs spoiler videos on YouTube by your keywords, with an optional LLM check.",
+  "homepage_url": "https://github.com/RoanMertens/spoiler_shield_for_youtube",
   "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
   "permissions": ["storage", "identity"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],
