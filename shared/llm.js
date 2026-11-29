@@ -80,6 +80,12 @@ function llmActive(settings) {
     && (settings.llmHasKey || !providerById(settings.llmProvider).needsKey));
 }
 
+// Firefox 140+ asks the user's consent to send website content anywhere; Chrome has no such
+// permission, so there's nothing to ask.
+function websiteContentAllowed(granted) {
+  return !('data_collection' in granted) || granted.data_collection.includes('websiteContent');
+}
+
 function timeoutFor(provider) {
   return ['ollama', 'custom', 'builtin'].includes(provider) ? 60000 : 15000;
 }
@@ -175,6 +181,6 @@ async function llmFetch({ url, init }, timeout = 15000) {
 if (typeof module === 'object') {
   module.exports = {
     PROVIDERS, providerById, modelsRequest, chatRequest, parseModelIds, chatText, hostPattern, llmFetch, useCall,
-    timeoutFor, askModel, builtinAvailability, llmActive, today, llmSettingsFrom,
+    timeoutFor, askModel, builtinAvailability, llmActive, today, llmSettingsFrom, websiteContentAllowed,
   };
 }

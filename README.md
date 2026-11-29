@@ -16,8 +16,9 @@ Settings stay in your browser (`chrome.storage.local`). An API key is kept separ
 extension's own IndexedDB, which the scripts running inside YouTube pages can't open. If you turn
 the LLM on, only keyword-matched videos' title, description, tags and channel go to the provider
 you chose (or to Chrome's on-device model), and nowhere else. Firefox asks your consent for that
-when you turn the LLM on (its built-in data consent, Firefox 140+); without it, only keywords are
-used, and you can withdraw it any time in Firefox's add-ons manager.
+when you turn the LLM on (its built-in data consent, Firefox 140+). Deny it and the LLM switch
+turns itself back off; withdraw it later in Firefox's add-ons manager and only keywords are used,
+with a line in the popup saying so.
 
 How it was built and tested: [docs/handover.md](docs/handover.md) (the brief, with what was found on
 the live page), [docs/manual-test-checklist.md](docs/manual-test-checklist.md) (each check in
