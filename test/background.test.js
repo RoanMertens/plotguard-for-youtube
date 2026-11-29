@@ -21,6 +21,7 @@ let listener;
 globalThis.chrome = {
   storage: { local: fakeStorage({}) },
   runtime: { onMessage: { addListener: (fn) => { listener = fn; } }, getPlatformInfo: async () => ({}) },
+  permissions: { getAll: async () => ({ origins: [], permissions: [] }) },
 };
 Object.assign(globalThis, require('../shared/settings.js'), require('../shared/match.js'), require('../shared/llm.js'), require('../shared/verdict.js'), {
   getApiKey: async () => 'sk-test',
@@ -79,6 +80,16 @@ test('checks started at the same time still stop at the daily limit', async (t) 
   const results = await Promise.all(Array.from({ length: 9 }, judge));
   assert.equal(fetch.mock.callCount(), 3);
   assert.equal(results.filter((result) => result.by === 'limit').length, 6);
+});
+
+test('in Firefox, matched videos only go to the LLM with consent to share website content', async (t) => {
+  const fetch = replyWith(t, JSON.stringify(clear));
+  t.mock.method(chrome.permissions, 'getAll', async () => ({ origins: [], permissions: [], data_collection: [] }));
+  assert.deepEqual(await judge(), { act: true, by: 'keyword' });
+  assert.equal(fetch.mock.callCount(), 0);
+  t.mock.method(chrome.permissions, 'getAll', async () => ({ origins: [], permissions: [], data_collection: ['websiteContent'] }));
+  assert.equal((await judge()).act, false);
+  assert.equal(fetch.mock.callCount(), 1);
 });
 
 test('counts sent at the same time from different tabs all add up', async () => {

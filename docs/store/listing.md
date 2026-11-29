@@ -60,19 +60,15 @@ you chose.
 
 ## Firefox: data collection declaration (decide before submitting)
 
-New AMO extensions must declare data collection in the manifest under
-`browser_specific_settings.gecko.data_collection_permissions` (required since 2025-11-03). Sending
-matched videos' data to the user's LLM provider most likely counts as transmitting website content,
-even though the user picks the provider. The likely shape:
+Declared in the manifest (required for new AMO listings since 2025-11-03):
 
 ```json
 "data_collection_permissions": { "required": ["none"], "optional": ["websiteContent"] }
 ```
 
-with `permissions.request({ data_collection: ["websiteContent"] })` when the user turns the LLM on,
-and the LLM disabled where consent is refused. Firefox below 140 has no built-in consent, so either
-raise `strict_min_version` from 128 to 140 or keep the LLM off there. Check Mozilla's add-on
-policies page before building this; it's a ticket of its own.
+Nothing is collected by default. Turning the LLM on asks for `websiteContent` together with the
+provider's host permission; without it, only keywords are used. Minimum Firefox is 140, the first
+with this built-in consent (owner decision 2026-11-29).
 
 ## Screenshots to take (1280×800)
 
