@@ -1,0 +1,10 @@
+.DS_Store
+web-ext-artifacts/
+*.zip
+*.xpi
+
+# Scratch output from test runs
+last_request.json
+request_count.txt
+verdict.json
+scripts/browser-smoke/.*

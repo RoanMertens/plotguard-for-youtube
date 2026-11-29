@@ -1,0 +1,76 @@
+.spoiler-shield-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  max-width: calc(100vw - 32px);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #0f0f0f;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3);
+  font: 14px/1.4 Roboto, Arial, sans-serif;
+  pointer-events: none;
+}
+
+.spoiler-shield-notice {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2147483647;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #0f0f0f;
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3);
+  font: 16px/1.4 Roboto, Arial, sans-serif;
+  pointer-events: none;
+}
+
+.spoiler-shield-watch-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #0f0f0f;
+  color: #fff;
+  font: 20px/1.4 Roboto, Arial, sans-serif;
+}
+
+.spoiler-shield-watch-gate p {
+  margin: 0;
+}
+
+.spoiler-shield-watch-gate button {
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 18px;
+  background: #f1f1f1;
+  color: #0f0f0f;
+  font: 500 16px Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.spoiler-shield-watch-gate button:focus-visible {
+  outline: 3px solid #3ea6ff;
+  outline-offset: 2px;
+}
+
+.spoiler-shield-toast[hidden] {
+  display: none;
+}
+
+.spoiler-shield-announcer {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

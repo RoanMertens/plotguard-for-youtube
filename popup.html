@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Spoiler Shield</title>
+  <style>
+    :root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+    body { margin: 0; padding: 1rem; min-width: 16rem; }
+    h1 { font-size: 1rem; margin: 0 0 0.75rem; }
+    label { display: flex; gap: 0.5rem; align-items: center; }
+    p { margin: 0.75rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Spoiler Shield</h1>
+    <label><input type="checkbox" role="switch" id="enabled"> Protection on</label>
+    <p>Shorts skipped: <output id="shorts-skipped">0</output></p>
+    <p>Videos blurred: <output id="videos-blurred">0</output></p>
+    <p id="llm-warning" hidden>LLM is on but has no API key: using keywords only. <a href="options.html" class="settings">Settings</a></p>
+    <p id="llm-limit" hidden>LLM daily limit reached: using keywords only until tomorrow.</p>
+    <p id="expired" hidden><output id="expired-count"></output> <a href="options.html" class="settings">Renew in settings</a></p>
+    <a href="options.html" class="settings">Settings</a>
+  </main>
+  <script src="shared/settings.js"></script>
+  <script src="shared/match.js"></script>
+  <script src="shared/llm.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
