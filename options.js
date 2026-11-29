@@ -298,10 +298,17 @@ function saveLlm() {
   });
 }
 
+// Firefox also asks consent to send website content (the matched videos) to the provider. Chrome
+// rejects the data_collection field, so it's added only where the browser knows it.
+let asksDataConsent = false;
+chrome.permissions.getAll().then((granted) => { asksDataConsent = 'data_collection' in granted; });
+
 // Firefox only grants a permission request made before the click handler awaits anything.
 function requestHost() {
+  const wanted = { origins: [hostPattern(llmControls.baseUrl.value.trim())] };
+  if (asksDataConsent) wanted.data_collection = ['websiteContent'];
   try {
-    return chrome.permissions.request({ origins: [hostPattern(llmControls.baseUrl.value.trim())] });
+    return chrome.permissions.request(wanted);
   } catch {
     return Promise.resolve(false);
   }
@@ -333,7 +340,11 @@ llmControls.provider.addEventListener('change', () => {
 });
 
 llmControls.enabled.addEventListener('change', () => {
-  if (llmControls.enabled.checked && llmControls.baseUrl.value.trim()) requestHost();
+  if (llmControls.enabled.checked && llmControls.baseUrl.value.trim()) {
+    requestHost().then((granted) => {
+      if (!granted) llmControls.status.textContent = 'Without permission to reach the provider (and in Firefox, consent to send the matching videos to it), only keywords are used.';
+    });
+  }
   saveLlm();
 });
 

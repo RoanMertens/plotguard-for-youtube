@@ -160,7 +160,7 @@ popup.html/js      toggle and counters
 README.md          install (load unpacked), provider notes, privacy note
 ```
 
-- For Firefox compatibility, declare both `"service_worker"` and `"scripts"` under `background`, and set `browser_specific_settings.gecko` (min version 128 for `world: MAIN`). **Verified 2026-11-27:** Chrome 159 runs `service_worker` (with `importScripts` for the shared files) and Firefox runs `scripts` as an event page; both load the same manifest.
+- For Firefox compatibility, declare both `"service_worker"` and `"scripts"` under `background`, and set `browser_specific_settings.gecko`: min version 140, the first with built-in data consent (128 was enough for `world: MAIN`), and `data_collection_permissions` with `websiteContent` optional (owner decision 2026-11-29). **Verified 2026-11-27:** Chrome 159 runs `service_worker` (with `importScripts` for the shared files) and Firefox runs `scripts` as an event page; both load the same manifest.
 - **Privacy:** data goes only to the user's chosen LLM provider, and only for keyword-matched items. Nothing is sent anywhere else, and there's no analytics.
 
 ---

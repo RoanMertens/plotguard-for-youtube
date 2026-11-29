@@ -66,10 +66,17 @@ async function cachedVerdict(key) {
   return stored?.verdict;
 }
 
+// Firefox 140+ asks the user's consent to send website content anywhere; Chrome has no such
+// permission. Without it, only keywords are used.
+async function maySendWebsiteContent() {
+  const granted = await chrome.permissions.getAll();
+  return !('data_collection' in granted) || granted.data_collection.includes('websiteContent');
+}
+
 async function judge({ videoId, term, data, urgent }) {
   const settings = await chrome.storage.local.get(LLM_SETTINGS);
   const keyword = settings.keywords.find((candidate) => candidate.term === term) ?? { term };
-  if (keyword.mode !== 'spoilers' || !llmActive(settings)) return { act: true, by: 'keyword' };
+  if (keyword.mode !== 'spoilers' || !llmActive(settings) || !(await maySendWebsiteContent())) return { act: true, by: 'keyword' };
   const fields = [data.title, data.description, ...(data.tags ?? []), data.channel].filter(Boolean);
   if (hasStrongSpoilerWord(fields)) return { act: true, by: 'spoiler word' };
 

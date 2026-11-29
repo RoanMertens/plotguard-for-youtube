@@ -35,7 +35,7 @@ them, don't just restate CLAUDE.md.
 7. **Performance.** One observer per surface, batched work, no whole-document scans per mutation,
    no timers left running after navigating away. Content scripts run only on YouTube.
 
-8. **Cross-browser.** Chrome and Firefox (min 128) both work: no Chrome-only API without a
+8. **Cross-browser.** Chrome and Firefox (min 140) both work: no Chrome-only API without a
    fallback, and the manifest keeps both `service_worker` and `scripts`.
 
 9. **No dependencies, no build step.** Flag anything that reinvents a platform feature (CSS over

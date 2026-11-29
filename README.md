@@ -15,7 +15,9 @@ the LLM check off (the default), nothing about what you watch leaves your browse
 Settings stay in your browser (`chrome.storage.local`). An API key is kept separately in the
 extension's own IndexedDB, which the scripts running inside YouTube pages can't open. If you turn
 the LLM on, only keyword-matched videos' title, description, tags and channel go to the provider
-you chose (or to Chrome's on-device model), and nowhere else.
+you chose (or to Chrome's on-device model), and nowhere else. Firefox asks your consent for that
+when you turn the LLM on (its built-in data consent, Firefox 140+); without it, only keywords are
+used, and you can withdraw it any time in Firefox's add-ons manager.
 
 How it was built and tested: [docs/handover.md](docs/handover.md) (the brief, with what was found on
 the live page), [docs/manual-test-checklist.md](docs/manual-test-checklist.md) (each check in
@@ -26,7 +28,7 @@ performance measurement). Not published yet; the store listing and privacy polic
 ## Install (development)
 
 - **Chrome:** `chrome://extensions` → Developer mode → Load unpacked → pick this folder.
-- **Firefox (128+):** `about:debugging` → This Firefox → Load Temporary Add-on → pick
+- **Firefox (140+):** `about:debugging` → This Firefox → Load Temporary Add-on → pick
   `manifest.json`.
 
 Then open the extension's settings and add keywords.

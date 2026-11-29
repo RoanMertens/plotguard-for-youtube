@@ -5,8 +5,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (message?.type === 'ssVerdicts') {
-    Promise.all([chrome.storage.local.get(null), getApiKey()]).then(([stored, key]) => sendResponse({
+    Promise.all([chrome.storage.local.get(null), getApiKey(), chrome.permissions.getAll()]).then(([stored, key, permissions]) => sendResponse({
       hasKey: Boolean(key),
+      permissions,
       verdicts: Object.entries(stored).filter(([name]) => name.startsWith('verdict:')).map(([, entry]) => entry.verdict),
     }));
     return true;
