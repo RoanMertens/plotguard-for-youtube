@@ -36,7 +36,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "{6f1d3c52-8a4e-4b7f-9c2d-5e0a1b3f7d94}",
+      "id": "{fa5270f2-e517-463c-868a-854e4fc163da}",
       "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["none"], "optional": ["websiteContent"] }
     }
