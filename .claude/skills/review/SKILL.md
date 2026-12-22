@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a pull request or working diff against this project's standards (the handover's rules, privacy, ad safety, fail-safe LLM handling, selectors in one file, performance, lean tests). Use for "review this PR", "review my diff", or /review.
+description: Review a pull request, commit or working diff against this project's standards (the handover's rules, privacy, ad safety, fail-safe LLM handling, selectors in one file, performance, lean tests). Use for "review this PR", "review my diff", "review the last commit", or /review.
 ---
 
 # Code review (PlotGuard)
